@@ -56,7 +56,7 @@ export default function AwardsComponent() {
         };
     }, []);
     return (
-        <div className={styles.doubleWrapper}>
+        <div className={styles.doubleWrapper} id='awards'>
             <div className={styles.titleBox}>
                 <p className={styles.projectSectionTitle}>Competitions & Awards</p>
             </div>

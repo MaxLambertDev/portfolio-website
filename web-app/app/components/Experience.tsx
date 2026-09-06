@@ -59,8 +59,8 @@ export default function ExperienceComponent() {
 
     return (
         <>
-            <div className={styles.doubleWrapper}>
-                <div className={styles.titleBox}>
+            <div className={styles.doubleWrapper} id="experience">
+                <div className={styles.titleBox} >
                 <p className={styles.projectSectionTitle}>Work Experience</p>
                 </div>
             </div>

@@ -1,9 +1,10 @@
+'use client'
 import styles from "../styles/biographyStyles.module.css"
 import Typewriter from "./Typewriter"
 export default function BiographyComponent() {
     
     return (<>
-        <div className={styles.bioPageWrapper}>
+        <div className={styles.bioPageWrapper} id="biography">
         <div className={styles.biographyWrapper}>
         
         {/* Bolded title, with rotating titles through the typewriter component */}
@@ -18,9 +19,9 @@ export default function BiographyComponent() {
                 <div className={styles.socialWrapper}>        
             <p className={styles.socialHeader}>Connect With Me</p>
             <div className = {styles.socialBox}>
-            <img className={styles.socialIcon} src="/linkedinsvg.svg" alt="" />
-            <img className={styles.socialIcon} src="/githubsvg.svg" alt="" />
-            <img className={styles.socialIcon} src="/leetsvg.svg" alt="" />
+            <img onClick={()=>{open("https://www.linkedin.com/in/max-dev-lambert/")}} className={styles.socialIcon} src="/linkedinsvg.svg" alt="" />
+            <img onClick={()=>{open("https://github.com/maxlambertdev/")}} className={styles.socialIcon} src="/githubsvg.svg" alt="" />
+            <img onClick={()=>{open("https://leetcode.com/u/maxlambertdev/")}} className={styles.socialIcon} src="/leetsvg.svg" alt="" />
             </div>
         </div>
         </div>

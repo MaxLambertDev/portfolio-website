@@ -3,7 +3,7 @@ import styles from "@/app/styles/projectStyles.module.css"
 export default function ProjectComponent() {
 
     return (
-        <div className={styles.projectWrapper}>
+        <div className={styles.projectWrapper} id='projects'>
             <p className={styles.projectSectionTitle}>Projects</p>
             <div className={styles.projectRow}>
 

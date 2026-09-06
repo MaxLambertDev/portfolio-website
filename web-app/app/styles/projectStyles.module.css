@@ -1,18 +1,18 @@
 .projectWrapper {
-    height: 120vh;
     width:100%;
     background-color: #0e0d0d;
     display:flex;
     flex-direction: column;
     align-items: center;
     gap:clamp(2rem, 2vw, 3vw);
+    padding-bottom:clamp(6rem, 8vw, 10vw);
 }
 
 .projectBox {
     border:2px solid rgba(84, 82, 82, 0.753);
     width:50%;
     border-radius:10px;
-    background-color: #0e0d0d;
+    background-color:#131a15;
     display:flex;
     flex-direction: column;
     align-items: center;
@@ -59,7 +59,7 @@
 }
 .buttonRow > button {
     width:clamp(3rem, 9vw, 11vw);
-    height:clamp(1rem, 3vw, 5vw);
+    height:clamp(2rem, 2.5vw, 5vw);
     border:none;
     border-radius:10px;
     font-weight:700;
@@ -82,3 +82,28 @@
 
 
 
+@media(max-width:850px) {
+    .projectRow {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .projectBox {
+        border:2px solid rgba(84, 82, 82, 0.753);
+        width:90%;
+        border-radius:10px;
+        background-color: #0e0d0d;
+        display:flex;
+        padding: 0 clamp(.3rem, 1rem, 1.5rem)
+        }
+
+    .projectBox > img {
+        width:clamp(3rem, 5vw, 10vw)
+    }
+
+    .buttonRow > button {
+        width:clamp(5rem, 9vw, 11vw);
+        height:clamp(2rem, 3vw, 5vw);
+    }
+
+}

@@ -2,4 +2,63 @@
     background-color: #0e0d0d;
     width:100%;
     height:100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contactSectionTitle {
+    font-family:Poppins,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif;
+    font-weight:700;
+    font-size:clamp(2rem, 2vw, 4rem);
+}
+
+.contactBox {
+
+}
+
+.subheader {
+    text-align:center;
+    font-family:Poppins,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif;
+    font-weight:600;
+    white-space: pre-wrap;
+    font-size:clamp(.8rem, 1vw, 3rem);
+    padding:1rem 1rem 2rem 1rem;
+}
+.iconBox {
+    display:flex;
+    flex-direction:row;
+    gap:clamp(2rem, 3vw, 5vw);
+    align-items: center;
+}
+
+
+.contactButton {
+    background: rgb(72, 94, 173);
+    height:clamp(2rem, 2.5vw, 5vw);
+    padding:clamp(.5rem, 1.5vw, 2vw) clamp(.5rem, 1vw, 2vw);
+    border:none;
+    border-radius:10px;
+    font-weight:700;
+    font-family:Poppins,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif;
+    transition: transform 200ms ease-in;
+    display:flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    cursor:pointer;
+    gap:1rem;
+}
+.contactButton > img {
+    width:clamp(2rem, 1vw, 12vw);
+}
+
+
+@media(max-width:1275px) {
+    .iconBox {
+        flex-direction: column;
+    }
+    .contactButton {
+        padding:1.2rem clamp(.5rem, 1vw, 2vw);
+    }
 }

@@ -55,5 +55,6 @@
     font-weight:600;
 }
 .socialIcon {
-    width:clamp(1rem, 3rem, 5rem)
+    width:clamp(1rem, 3rem, 5rem);
+    cursor: pointer;
 }
