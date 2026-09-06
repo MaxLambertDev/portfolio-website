@@ -1,7 +1,7 @@
 .skillSectionTitle {
     font-family:Poppins,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif;
     font-weight:700;
-    font-size:clamp(1rem, 2vw, 4rem);
+    font-size:clamp(2rem, 2vw, 4rem);
     padding:clamp(1rem, 2vw, 4rem) 0;
 }
 

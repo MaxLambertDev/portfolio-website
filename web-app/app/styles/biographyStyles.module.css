@@ -12,7 +12,7 @@
 }
 .headshot {
     border-radius:15px;
-    width:clamp(11rem, 12vw, 14vw);
+    width:clamp(15rem, 18vw, 31vw);
     align-self:center;
     margin-bottom:4rem;
 }
