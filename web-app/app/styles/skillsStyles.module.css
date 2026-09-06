@@ -75,7 +75,7 @@
         border:2px solid rgb(29, 26, 26);
         border-radius:5px;
         width:clamp(20rem, 50vw, 60vw);
-        height:clamp(8rem, 15vw, 30vw);
+        height:clamp(9rem, 15vw, 30vw);
         background-color:#101314;
         display:flex;
         flex-direction: column;
