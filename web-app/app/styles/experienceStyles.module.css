@@ -1,0 +1,134 @@
+.projectWrapper {
+    background-color: #0e0d0d;
+    width:100%;
+    display:flex;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: center;
+    padding:2rem 0;
+    gap:clamp(2rem, 4vw, 5rem);
+}
+.doubleWrapper {
+    background-color: #0e0d0d;
+    width:100%;
+
+}
+.projectColumn {
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    gap:clamp(3rem, 3vw, 4rem)
+}
+/* 
+.titleBox {
+background: linear-gradient(
+    to bottom,
+    #101314 0%,
+    #101314 95%,
+    rgba(49, 235, 80, 0.301) 100%
+);
+    width:clamp(11rem, 20vw, 30rem);
+    border-radius:10px;
+    margin:clamp(1rem, 2vw, 3rem) auto;
+    padding:clamp(.5rem, .4vw, 3vw);
+
+} */
+.projectSectionTitle{
+    font-family:Poppins,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif;
+    font-weight:700;
+    text-align: center;
+    font-size:clamp(2rem, 2vw, 4rem);
+    margin-top:2rem;
+    
+}
+.awardSectionTitle {
+    font-family:Poppins,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif;
+    font-weight:700;
+    text-align: center;
+    font-size:clamp(1.7rem, 2vw, 4rem);
+    margin-top:clamp(1rem, 3vw, 3rem);
+    margin-right:.9rem;
+}
+
+.project {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    width: clamp(20rem, 50vw, 60vw);
+}
+
+.projectInfo {
+    display:flex;
+    flex-direction: column;
+    gap:.5rem;
+}
+.projectTitle {
+        font-family:Poppins,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif;
+        font-weight:700;
+}
+
+.projectDateText {
+    font-family:Poppins,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif;
+    margin-bottom:clamp(1rem, 1vw, 5vw)
+}
+
+.bulletPoints {
+    font-family:Poppins,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif;
+    font-weight:500;
+    line-height: 1.8rem;
+    margin-bottom:clamp(1rem, 1vw, 3rem)
+    
+}
+
+.timeline {
+    width: 4px;
+    background: #333;
+    position: relative;
+        overflow: hidden;
+}
+
+.timelineProgress {
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    height: 0;
+    background: rgb(49, 235, 80);
+    box-shadow:0 0 8px rgb(49, 235, 80);
+}
+
+.timelineColumn {
+    width: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+}
+.timelineDot {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #333;
+
+    left: calc(-1 * (clamp(2rem, 4vw, 5rem) + 23px));
+    top: 0.5rem;
+
+    transition:
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.timelineDot.timelineDotActive {
+    background: rgb(49, 235, 80);
+    box-shadow:
+        0 0 8px rgb(49, 235, 80),
+        0 0 18px rgb(49, 235, 80, .07);
+    transform: scale(1.2);
+}
+
+.articleLink {
+    font-weight:700;
+}
+
