@@ -6,7 +6,7 @@ export default function BiographyComponent() {
     return (<>
         <div className={styles.bioPageWrapper} id="biography">
         <div className={styles.biographyWrapper}>
-        
+        <img className={styles.headshot} src="/headshot.jpeg" alt="" />
         {/* Bolded title, with rotating titles through the typewriter component */}
         <p className={styles.biographyTitle}>Hello, my name is <strong>Max Lambert</strong>. I am a{" "}<Typewriter className={styles.typewriterText} /></p>
          {/* Subheader */}

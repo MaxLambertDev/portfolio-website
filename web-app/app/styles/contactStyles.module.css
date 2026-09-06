@@ -1,10 +1,10 @@
 .contactWrapper {
     background-color: #0e0d0d;
     width:100%;
-    height:100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
+    padding-bottom: 8rem;
 }
 
 .contactSectionTitle {
