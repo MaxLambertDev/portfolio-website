@@ -1,25 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-export const metadata: Metadata = {
-  title: " Max Lambert",
-  description: "Portfolio website created in NextJS covering the work experience, skills, projects, and background of Max Lambert a software and sales engineer",
-};
-
+export const metadata: Metadata = { authors: [{ name: "Max Lambert" }] };
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en" className={GeistSans.variable + " " + GeistMono.variable}>
       <body>{children}</body>
     </html>
   );
