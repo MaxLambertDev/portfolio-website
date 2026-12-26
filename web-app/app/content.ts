@@ -18,7 +18,6 @@ export const projects = [
     tools: "Authentication · User identity",
     image: "members.webp",
     repo: "Members_Only/tree/main",
-    demo: "https://members-only-t456.onrender.com/",
   },
   {
     name: "Résumé Builder",
@@ -27,7 +26,6 @@ export const projects = [
     tools: "React · Document generation",
     image: "resume.webp",
     repo: "cv-builder",
-    demo: "https://cosmiccvbuilder.vercel.app/",
   },
   {
     name: "PokéMatch",
@@ -36,7 +34,6 @@ export const projects = [
     tools: "React · Memory game",
     image: "pokeball.png",
     repo: "PokeMatch",
-    demo: "https://maxpokematch.vercel.app/",
   },
 ];
 export const github = "https://github.com/MaxLambertDev/";

@@ -84,7 +84,6 @@ export default function Projects() {
               <small>{p.tools}</small>
               <p>{p.description}</p>
               {p.repo && <a href={github + p.repo}>GitHub ↗</a>}
-              {p.demo && <a href={p.demo}>Live demo ↗</a>}
             </div>
           </article>
         ))}

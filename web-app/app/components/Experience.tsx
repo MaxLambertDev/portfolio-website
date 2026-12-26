@@ -46,10 +46,11 @@ export default function Experience() {
             <h3>From prototype to pitch</h3>
             <div>
               <p>
-                As Principal Software Engineer, I had months to build
-                SquareScan. Onstage at the University of New Mexico, I had a
-                minute and a half to explain why a contractor would use it. My
-                teammate and I won Judges’ Choice and <b>$1,900</b>.
+                I was SquareScan’s Technical Co-Founder. We had less than a year
+                to build the product and prepare our pitch. Onstage at the
+                University of New Mexico, I had a minute and a half to explain
+                why a contractor would use it. My teammate and I won Judges’
+                Choice and <b>$1,900</b>.
               </p>
               <details>
                 <summary>Inside SquareScan</summary>
@@ -175,11 +176,28 @@ export default function Experience() {
               <em>Architect</em>
             </h3>
             <p>
-              In my final rotation, I design infrastructure for mid-sized and
-              large businesses. I ask what they run today, how their AI and
-              compute needs might grow and what they can spend. Those answers
-              shape the servers and networks I recommend.
+              In my final rotation, I work in technical presales with mid-sized
+              and large businesses. During technical discovery, I ask about
+              workloads, growth and budget. I translate those business
+              requirements into enterprise infrastructure designs.
             </p>
+            <details>
+              <summary>How I compare configurations</summary>
+              <p>
+                I walk customers through the trade-offs between upfront cost,
+                room to scale and ongoing expenses. I consider power, cooling
+                and future upgrades when comparing total cost of ownership
+                (TCO).
+              </p>
+              <p>
+                My exposure to virtualization and software-defined
+                infrastructure helps me compare hyperconverged infrastructure
+                (HCI) with separate compute and storage. For enterprise storage,
+                I consider whether applications need block access over a SAN or
+                shared files on a NAS, and how RAID choices affect capacity and
+                redundancy.
+              </p>
+            </details>
           </div>
           <Infrastructure />
         </article>

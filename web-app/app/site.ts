@@ -13,7 +13,7 @@ function productionOrigin(value?: string) {
 export const site = productionOrigin(process.env.SITE_URL);
 export const title = "Max Lambert | Solutions Architect at Lenovo | SquareScan";
 export const description =
-  "Max Lambert designs enterprise infrastructure in Lenovo Expert Technical Sales. Explore his work in AI, technology sales and product engineering at SquareScan.";
+  "Max Lambert designs enterprise infrastructure in Lenovo Expert Technical Sales. Explore his work in AI, technology sales and his role as SquareScan’s Technical Co-Founder.";
 const id = (key: string) => ({ "@id": (site ?? "") + "/#" + key });
 export const schema = {
   "@context": "https://schema.org",
@@ -82,7 +82,7 @@ export const schema = {
       name: "SquareScan",
       employee: {
         "@type": "EmployeeRole",
-        roleName: "Principal Software Engineer",
+        roleName: "Technical Co-Founder",
         startDate: "2025-04-15",
         endDate: "2026-04-01",
         employee: id("max"),
@@ -94,7 +94,6 @@ export const schema = {
       name: project.name,
       description: project.description,
       author: id("max"),
-      url: project.demo,
       codeRepository: project.repo && github + project.repo,
     })),
   ],

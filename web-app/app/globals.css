@@ -483,7 +483,7 @@ button[aria-pressed="true"] {
 }
 .showcase a {
   display: inline-block;
-  margin: 24px 24px 30px 0;
+  margin-bottom: 24px;
 }
 .showcase p {
   margin: 12px 0 18px;

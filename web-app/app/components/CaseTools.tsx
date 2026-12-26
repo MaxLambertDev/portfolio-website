@@ -4,19 +4,19 @@ const areas = {
   enterprise: [
     [
       "Enterprise servers",
-      "I match hardware configurations to workload requirements and plan for growth in the server environment.",
+      "I design enterprise server architectures around application requirements. I check hardware compatibility and leave room for expansion when configuring each server.",
     ],
     [
       "AI infrastructure",
-      "I explore what an AI workload needs from accelerated computing, including capacity and connectivity between compute nodes.",
+      "I study GPU-accelerated computing for AI and high-performance computing (HPC). I’m learning how direct liquid cooling fits into data center thermal management for dense GPU servers.",
     ],
     [
       "Enterprise compute",
-      "I size processing power and memory around the applications a business runs and how their demands change.",
+      "I use workload requirements to size CPU, GPU, memory and storage resources. I compare peak demand with everyday usage to avoid paying for capacity a customer won’t use.",
     ],
     [
       "Networking",
-      "I evaluate how servers and compute nodes connect to existing infrastructure and what needs to scale with them.",
+      "I review enterprise networking needs with customers, from bandwidth between servers and storage to redundant connections that keep applications available during a link failure.",
     ],
   ],
   product: [

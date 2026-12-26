@@ -18,7 +18,7 @@ assert.equal(
 );
 const role = orgs.find((org) => org.name === "SquareScan").employee;
 assert.equal(role.employee["@id"], person["@id"]);
-assert.equal(role.roleName, "Principal Software Engineer");
+assert.equal(role.roleName, "Technical Co-Founder");
 assert.equal(role.endDate, "2026-04-01");
 const main = html.split("<main>")[1].split("</main>")[0];
 for (const [id, values] of Object.entries({
@@ -40,10 +40,17 @@ const sales = main
 assert.match(sales, /portfolio of 250\+ businesses with 0 inherited accounts/);
 
 assert.equal(entity("ProfilePage").mainEntity["@id"], person["@id"]);
-assert.equal(
-  graph.filter((item) => item["@type"] === "SoftwareSourceCode").length,
-  4,
-);
+const projects = graph.filter((item) => item["@type"] === "SoftwareSourceCode");
+assert.equal(projects.length, 4);
+assert.ok(projects.every((project) => !project.url));
+const repos = projects.filter((project) => project.codeRepository);
+assert.equal(repos.length, 3);
+for (const project of repos) {
+  assert.ok(main.includes('href="' + project.codeRepository + '"'));
+}
+assert.doesNotMatch(main, /Live demo|<iframe\b/i);
+assert.match(main, /Technical Co-Founder/);
+assert.match(main, /less than a year/);
 assert.equal(new Set(graph.map((item) => item["@id"])).size, graph.length);
 for (const match of html.matchAll(/href="#([^"]+)"/g))
   assert.ok(html.includes('id="' + match[1] + '"'), match[1]);
