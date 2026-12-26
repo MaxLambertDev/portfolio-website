@@ -78,8 +78,9 @@ export default function Experience() {
         </h2>
         <p className="lead">
           I joined Lenovo’s Accelerated Sales Rotational Program (LASR) in June
-          2026. More than 2,000 people applied for 24 spots. I started in data
-          analytics, looking at how our prices compared with the competition.
+          2026. Lenovo selected our cohort of 26 people from more than 2,000
+          applicants. I started in data analytics, looking at how our prices
+          compared with the competition.
         </p>
         <article id="analytics">
           <div>
