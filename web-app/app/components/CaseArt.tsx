@@ -2,46 +2,6 @@ import { Explorer, Scan } from "./CaseTools";
 
 function Icon({ type }: { type: string }) {
   switch (type) {
-    case "server":
-      return (
-        <g transform="scale(.24)">
-          {[46, -1, -48].map((y) => (
-            <use key={y} y={y} href="#unit" />
-          ))}
-        </g>
-      );
-    case "ai":
-      return (
-        <>
-          <rect x="-34" y="-19" width="68" height="38" rx="4" />
-          <path d="M-29 20v5h40v-5M-37 -21v48" />
-          {[-15, 15].map((x) => (
-            <g key={x} transform={"translate(" + x + " 0)"}>
-              <circle r="12" />
-              <path d="M-10 0h20M0 -10v20M-7 -7 7 7M7 -7 -7 7" />
-            </g>
-          ))}
-        </>
-      );
-    case "chip":
-      return (
-        <>
-          <path
-            strokeWidth="7"
-            strokeDasharray="2 5"
-            d="M-21 -25h42M-21 25h42M-25 -21v42M25 -21v42"
-          />
-          <rect x="-21" y="-21" width="42" height="42" rx="3" />
-          <rect x="-13" y="-13" width="26" height="26" fill="url(#lid)" />
-        </>
-      );
-    case "switch":
-      return (
-        <>
-          <path d="M-37 -4 -23 -18H23L37 -4V15H-37Z M-37 -4H37" />
-          <path d="M-31 6h62" strokeWidth="8" strokeDasharray="6 3" />
-        </>
-      );
     case "app":
       return (
         <>
@@ -76,56 +36,31 @@ function Icon({ type }: { type: string }) {
       );
   }
 }
-export function MapView({ product = false }: { product?: boolean }) {
-  const icons = product
-    ? ["app", "web", "lock", "card"]
-    : ["server", "ai", "chip", "switch"];
+
+export function MapView() {
   return (
-    <Explorer kind={product ? "product" : "enterprise"}>
+    <Explorer kind="product">
       <svg
-        viewBox="0 0 300 246"
-        aria-hidden="true"
+        viewBox="0 0 400 96"
+        stroke="currentColor"
+        strokeWidth="1.6"
         fill="white"
-        strokeWidth="2"
-        strokeLinejoin="round"
+        aria-hidden="true"
       >
-        {icons.map((icon, i) => {
-          const x = i % 2 ? 235 : 65,
-            y = i < 2 ? 51 : 195;
-          return (
-            <g key={icon} className={"endpoint part" + i}>
-              <path className="wire" d={`M150 123 H${x}V${y}`} fill="none" />
-              <g transform={`translate(${x} ${y})`}>
-                <rect
-                  x="-54"
-                  y="-43"
-                  width="108"
-                  height="86"
-                  rx="6"
-                  className="plate"
-                />
-                <Icon type={icon} />
-                <text stroke="none" x="30" y="37" fontSize="13" fill="#4b4b4b">
-                  0{i + 1}
-                </text>
-              </g>
-            </g>
-          );
-        })}
-        <path
-          fill="url(#glass)"
-          d="M150 100 180 116V130L150 146 120 130V116Z"
-        />
-        <path
-          fill="#ff853e"
-          stroke="white"
-          d="M150 100 180 116 150 132 120 116Z"
-        />
+        <path d="M50 48H350" stroke="var(--orange)" />
+        {["app", "web", "lock", "card"].map((type, i) => (
+          <g
+            key={type}
+            className={"part" + i}
+            transform={"translate(" + (50 + i * 100) + " 48)"}
+          >
+            <Icon type={type} />
+          </g>
+        ))}
       </svg>
     </Explorer>
   );
 }
-
 export function ImageStudy() {
   return (
     <Scan>
@@ -156,7 +91,7 @@ export function ImageStudy() {
           </g>
         </defs>
         <path d="M16 168H462M30 177H445" stroke="#cecac5" />
-        <use href="#building" stroke="#797e83" fill="url(#lid)" />
+        <use href="#building" stroke="#242421" fill="white" />
         <g className="scanned">
           <use href="#building" stroke="#cb4900" fill="white" />
           <use href="#building" stroke="#cb4900" fill="url(#mesh)" />

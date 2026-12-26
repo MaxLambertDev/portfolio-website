@@ -1,66 +1,5 @@
 "use client";
-import { useState, useEffect, useRef, type ReactNode } from "react";
-
-export function Metrics({
-  items,
-  featured = false,
-}: {
-  items: [string, string][];
-  featured?: boolean;
-}) {
-  const root = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = root.current!;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    if (reduce.matches || !window.IntersectionObserver) return;
-    const numbers = [...el.querySelectorAll("b")];
-    let frame = 0;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      const start = performance.now();
-      function animate(t: number) {
-        const progress = reduce.matches
-          ? 1
-          : Math.min(1, Math.max(0, (t - start) / 950));
-        numbers.forEach((node, i) => {
-          const final = items[i][0];
-          node.textContent =
-            progress === 1
-              ? final
-              : final.replace(/[\d,.]+/, (raw) =>
-                  (
-                    Number(raw.replace(",", "")) *
-                    (1 - (1 - progress) ** 3)
-                  ).toLocaleString("en-US", {
-                    minimumFractionDigits: raw.includes(".") ? 1 : 0,
-                    maximumFractionDigits: raw.includes(".") ? 1 : 0,
-                  }),
-                );
-        });
-        if (progress < 1) frame = requestAnimationFrame(animate);
-      }
-      frame = requestAnimationFrame(animate);
-    });
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-    };
-  }, [items]);
-  return (
-    <div className={featured ? "metrics featured" : "metrics"} ref={root}>
-      {items.map(([value, label]) => (
-        <div key={label}>
-          <span className="sr">{value} </span>
-          <b aria-hidden="true">{value}</b>
-          {label}
-        </div>
-      ))}
-    </div>
-  );
-}
-
+import { useState, type ReactNode } from "react";
 const areas = {
   enterprise: [
     [
@@ -108,11 +47,17 @@ export function Explorer({
   children: ReactNode;
 }) {
   const [active, set] = useState(0);
+  const [assembled, toggle] = useState(false);
   const group = areas[kind];
   return (
     <div className="explorer" data-active={active}>
-      <div className="diagram">
+      <div className={assembled ? "diagram assembled" : "diagram"}>
         {children}
+        {kind === "enterprise" && (
+          <button className="assemble" onClick={() => toggle(!assembled)}>
+            {assembled ? "Explode" : "Assemble"} stack
+          </button>
+        )}
         <div>
           {group.map(([title], i) => (
             <button
@@ -124,7 +69,6 @@ export function Explorer({
               onClick={() => set(i)}
               aria-pressed={active === i}
             >
-              <small>0{i + 1}</small>
               {title}
             </button>
           ))}
@@ -145,21 +89,19 @@ export function Scan({ children }: { children: ReactNode }) {
   const [x, set] = useState(58);
   return (
     <figure className="scan">
-      <small>Image processing / Concept</small>
-      <div style={{ "--scan": x + "%" } as React.CSSProperties}>{children}</div>
-      <label>
-        Move the scan line
+      <div style={{ "--scan": x + "%" } as React.CSSProperties}>
+        {children}
         <input
+          aria-label="Move the scan line"
           type="range"
           min="0"
           max="100"
           value={x}
           onChange={(e) => set(+e.target.value)}
         />
-      </label>
+      </div>
       <figcaption>
-        Drag to compare a sample drawing with an illustrative overlay. This
-        example uses no customer images or live SquareScan output.
+        Drag to scan the drawing. Concept illustration, not product output.
       </figcaption>
     </figure>
   );

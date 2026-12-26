@@ -23,19 +23,21 @@ assert.equal(role.endDate, "2026-04-01");
 const main = html.split("<main>")[1].split("</main>")[0];
 for (const [id, values] of Object.entries({
   analytics: ["11.4M", "20", "4", "~300", "19"],
-  sales: ["$1.1M+", "250+", "0", "1"],
+  sales: ["$1.1M+", "250+", "0"],
   pitch: ["$1,900", "90 sec", "10+"],
 })) {
   const chapter = main.split('id="' + id + '"')[1].split("</article>")[0];
   assert.deepEqual(
-    [...chapter.matchAll(/<b aria-hidden="true">([^<]+)<\/b>/g)].map(
-      (m) => m[1],
-    ),
+    [...chapter.matchAll(/<b>([^<]+)<\/b>/g)].map((m) => m[1]),
     values,
   );
 }
 assert.match(main, /Sales booked in one quarter/);
-assert.match(main, /Businesses in portfolio/);
+const sales = main
+  .split('id="sales"')[1]
+  .split("</article>")[0]
+  .replace(/<[^>]+>/g, "");
+assert.match(sales, /portfolio of 250\+ businesses with 0 inherited accounts/);
 
 assert.equal(entity("ProfilePage").mainEntity["@id"], person["@id"]);
 assert.equal(
