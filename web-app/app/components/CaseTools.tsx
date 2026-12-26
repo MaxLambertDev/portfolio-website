@@ -48,16 +48,42 @@ export function Explorer({
 }) {
   const [active, set] = useState(0);
   const [assembled, toggle] = useState(false);
+  const action = assembled ? "Explode stack" : "Assemble stack";
   const group = areas[kind];
   return (
     <div className="explorer" data-active={active}>
       <div className={assembled ? "diagram assembled" : "diagram"}>
-        {children}
-        {kind === "enterprise" && (
-          <button className="assemble" onClick={() => toggle(!assembled)}>
-            {assembled ? "Explode" : "Assemble"} stack
-          </button>
-        )}
+        <figure className="diagram-view">
+          {children}
+          {kind === "enterprise" && (
+            <button
+              className="assemble"
+              type="button"
+              aria-label={action}
+              title={action}
+              onClick={() => toggle(!assembled)}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M4 12h16" />
+                <path
+                  d={
+                    assembled
+                      ? "M12 8V2m-4 4 4-4 4 4M12 16v6m-4-4 4 4 4-4"
+                      : "M12 2v6M8 4l4 4 4-4M12 22v-6m-4 4 4-4 4 4"
+                  }
+                />
+              </svg>
+            </button>
+          )}
+        </figure>
         <div>
           {group.map(([title], i) => (
             <button

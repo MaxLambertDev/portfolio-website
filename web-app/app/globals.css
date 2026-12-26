@@ -202,8 +202,7 @@ picture img {
 .intro a,
 .email,
 details a,
-.showcase a,
-.assemble {
+.showcase a {
   border-bottom: 2px solid var(--orange);
   padding-bottom: 4px;
 }
@@ -382,8 +381,14 @@ h4 + p {
 .explorer {
   margin-top: 28px;
 }
-.explorer svg {
+.diagram-view {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 18px);
+}
+.diagram-view > svg {
   width: 100%;
+  min-width: 0;
 }
 .diagram > div {
   display: flex;
@@ -391,7 +396,7 @@ h4 + p {
   gap: 10px;
   margin: 24px 0 14px;
 }
-.diagram button {
+.diagram > div button {
   font-size: clamp(15px, 1.18vw, 20px);
   padding-block: 9px;
 }
@@ -399,8 +404,21 @@ button[aria-pressed="true"] {
   box-shadow: inset 0 -2px var(--orange);
 }
 .assemble {
-  display: block;
-  margin: auto;
+  flex: 0 0 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #999992;
+  border-radius: 50%;
+}
+.assemble svg {
+  width: 20px;
+}
+.assemble:hover,
+.assemble:focus-visible {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #141414;
 }
 .explorer p {
   min-height: 4.6em;
